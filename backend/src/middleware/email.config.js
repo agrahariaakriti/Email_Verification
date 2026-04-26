@@ -6,7 +6,7 @@ import nodemailer from "nodemailer";
 export const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: `agrahariaakriti1@gmail.com`,
-    pass: `shuc dxrr keug xcio`,
+    user: `${process.env.SMTP_USER}`,
+    pass: `${process.env.SMTP_PASS}`,
   },
 });

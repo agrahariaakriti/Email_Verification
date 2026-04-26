@@ -39,7 +39,7 @@ export const signup = async (req, res) => {
 
     await newUser.save();
     await sendVerificationCode(newUser);
-
+    log("Signup successful for email: hhhhhhhhhhhhhhhhhhh..........", email);
     res
       .status(201)
       .json({ message: "User created successfully", data: newUser });

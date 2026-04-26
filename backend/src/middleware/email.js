@@ -1,8 +1,13 @@
+import { log } from "console";
 import { transporter } from "./email.config.js";
 export const sendVerificationCode = async (user) => {
   try {
+    console.log("ENTER INTO THE MAIL BLOCK ..... ");
+    log("Preparing to send verification email to:", user);
+    log("User email:", process.env.SMTP_USER);
+
     const info = await transporter.sendMail({
-      from: `agrahariaakriti1@gmail.com`, // sender address
+      from: `${process.env.SMTP_USER}`, // sender address
       to: `${user.email}`,
       subject: "Email Verification", // subject line
       text: "Test email testing here !!!", // plain text body
@@ -53,7 +58,7 @@ export const sendVerificationCode = async (user) => {
 `, // HTML body
     });
 
-    console.log("Message sent: %s", info);
+    console.log("Message sent: %s", info.response);
     return true;
   } catch (error) {
     console.error("Error while sending mail:", error);
@@ -64,7 +69,7 @@ export const sendVerificationCode = async (user) => {
 export const welcomeEmail = async (user) => {
   try {
     const info = await transporter.sendMail({
-      from: `agrahariaakriti1@gmail.com`, // sender address
+      from: `${process.env.SMTP_USER}`, // sender address
       to: `${user.email}`,
       subject: "Welcome to Our App", // subject line
       text: "Test email testing here !!!", // plain text body
@@ -88,7 +93,7 @@ export const welcomeEmail = async (user) => {
   </p>
 
   <div style="text-align: center; margin: 35px 0;">
-    <a href="http://localhost:3000/users/signin" style="
+    <a href="${process.env.signin_url}" style="
       display: inline-block;
       background-color: #222;
       color: #fff;
