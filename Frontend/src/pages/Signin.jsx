@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, Lock, ShieldCheck } from "lucide-react";
-import api from "../api/api.js";
+import api from "../Api/api.js";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 

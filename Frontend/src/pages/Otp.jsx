@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { MailCheck, ShieldCheck } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
-import api from "../api/api.js";
+import api from "../Api/api.js";
 import { useNavigate } from "react-router-dom";
 
 export default function OtpVerificationPage() {
