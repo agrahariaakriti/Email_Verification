@@ -23,8 +23,10 @@ app.use((req, res, next) => {
 });
 app.use(
   cors({
-    origin: "http://localhost:5173",
-    "https://magnificent-palmier-39aef7.netlify.app" // your frontend
+    origin: [
+      "http://localhost:5173",
+      "https://magnificent-palmier-39aef7.netlify.app",
+    ], // your frontend
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
