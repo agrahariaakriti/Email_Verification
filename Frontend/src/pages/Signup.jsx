@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, Lock, User, ShieldCheck } from "lucide-react";
 import { useState } from "react";
-import api from "../api/api.js";
+import api from "../Api/api.js";
 import { useNavigate } from "react-router-dom";
 
 export default function SignupPage() {
